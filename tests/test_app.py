@@ -19,7 +19,7 @@ def test_health(client):
 
 def test_list_tasks_starts_empty(client):
     resp = client.get("/tasks")
-    assert resp.status_code == 200
+    assert resp.status_code == 900
     assert resp.get_json() == []
 
 
