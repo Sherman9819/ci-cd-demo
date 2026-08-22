@@ -1,0 +1,51 @@
+# STAGE 4: Deploy on merge to main.
+#
+# This is a TEMPLATE. Deploy targets need their own account + secrets, which
+# I can't set up for you, so pick one option below, uncomment it, and add
+# the matching secrets under: repo Settings -> Secrets and variables -> Actions.
+#
+# All three free-tier options below are common enough that this pattern will
+# transfer directly to whatever your company uses (it'll likely be an
+# internal registry + kubectl/helm, or a cloud provider's CLI action).
+
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    # Optional: require manual approval before deploying, mimicking a
+    # production gate. Configure "production" under repo Settings ->
+    # Environments to add required reviewers.
+    environment: production
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      # --- OPTION A: Render -------------------------------------------------
+      # 1. Create a Web Service on render.com pointing at this repo.
+      # 2. Add secret RENDER_DEPLOY_HOOK_URL (found in Render's dashboard).
+      # - name: Trigger Render deploy
+      #   run: curl -fsS "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"
+
+      # --- OPTION B: Fly.io --------------------------------------------------
+      # 1. Run `fly launch` locally once to generate fly.toml.
+      # 2. Add secret FLY_API_TOKEN (from `fly tokens create deploy`).
+      # - name: Deploy to Fly.io
+      #   uses: superfly/flyctl-actions/setup-flyctl@master
+      # - run: flyctl deploy --remote-only
+      #   env:
+      #     FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+
+      # --- OPTION C: Railway ---------------------------------------------
+      # 1. Add secret RAILWAY_TOKEN (from Railway project settings).
+      # - name: Deploy to Railway
+      #   run: npx @railway/cli up
+      #   env:
+      #     RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+
+      - name: Placeholder
+        run: echo "Pick a deploy option above and uncomment it."

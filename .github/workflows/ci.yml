@@ -1,0 +1,39 @@
+# STAGE 1 + 2: Basic CI, then matrix builds.
+#
+# This runs on every push and every pull request. It lints and tests the
+# code across a few Python versions so you can see a matrix build in action.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Lint
+        run: flake8 app tests --max-line-length=100
+
+      - name: Run tests
+        run: pytest -v
