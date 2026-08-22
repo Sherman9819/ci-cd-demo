@@ -28,8 +28,8 @@ jobs:
       # --- OPTION A: Render -------------------------------------------------
       # 1. Create a Web Service on render.com pointing at this repo.
       # 2. Add secret RENDER_DEPLOY_HOOK_URL (found in Render's dashboard).
-      # - name: Trigger Render deploy
-      #   run: curl -fsS "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"
+      - name: Trigger Render deploy
+        run: curl -fsS "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"
 
       # --- OPTION B: Fly.io --------------------------------------------------
       # 1. Run `fly launch` locally once to generate fly.toml.
